@@ -106,6 +106,22 @@
 .authBox .primary {
   height: 47px;
 }
+.authBox .googleButton {
+  height: 46px;
+  border-color: #747775;
+  background: white;
+  color: #1f1f1f;
+  font-weight: 500;
+  gap: 10px;
+}
+.authBox .googleButton:hover {
+  box-shadow: 0 1px 4px #19133222;
+}
+.googleLogo {
+  width: 20px;
+  height: 20px;
+  background: center / 40px 40px no-repeat url(/google-sign-in.png);
+}
 .authLink {
   font-size: 13px;
   font-weight: 630;

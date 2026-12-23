@@ -1,5 +1,5 @@
 import AuthForm from "./form";
-import { settings, supabase } from "../supabase";
+import { googleAvailable, settings, supabase } from "../supabase";
 import { redirect } from "next/navigation";
 
 export default async function AuthPage({
@@ -9,9 +9,10 @@ export default async function AuthPage({
     mode?: string;
     expired?: string;
     logoutError?: string;
+    googleError?: string;
   }>;
 }) {
-  const { mode, expired, logoutError } = await searchParams;
+  const { mode, expired, logoutError, googleError } = await searchParams;
   const client = settings() ? await supabase() : null;
   const user = client ? (await client.auth.getUser()).data.user : null;
   if (user && mode !== "update" && !logoutError && !expired) redirect("/");
@@ -36,13 +37,15 @@ export default async function AuthPage({
         </a>
         <AuthForm
           initial={initial}
-          google={process.env.GOOGLE_AUTH_ENABLED === "true"}
+          google={initial !== "update" && (await googleAvailable())}
           warning={
-            logoutError
-              ? "Sign-out failed. Return to your profile to try again."
-              : expired || (mode === "update" && !user)
-                ? "This link is invalid or expired. Open a fresh link in the browser you used to request it."
-                : ""
+            googleError
+              ? "Google sign-in wasn’t completed. Try again or use email."
+              : logoutError
+                ? "Sign-out failed. Return to your profile to try again."
+                : expired || (mode === "update" && !user)
+                  ? "This link is invalid or expired. Open a fresh link in the browser you used to request it."
+                  : ""
           }
         />
         <a href="/" className="backHome">

@@ -94,7 +94,7 @@ export default function AuthForm({
         <>
           <button
             type="button"
-            className="outlineBtn"
+            className="outlineBtn googleButton"
             disabled={busy}
             onClick={() => {
               const form = new FormData();
@@ -102,7 +102,8 @@ export default function AuthForm({
               run(form);
             }}
           >
-            Continue with Google
+            <span aria-hidden="true" className="googleLogo" /> Continue with
+            Google
           </button>
           <div className="divider">or use email</div>
         </>

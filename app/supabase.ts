@@ -8,6 +8,23 @@ export function settings() {
   return { url, key };
 }
 
+// Supabase exposes provider availability without returning OAuth secrets.
+// Leave email login usable if the settings endpoint is temporarily unavailable.
+export async function googleAvailable() {
+  const config = settings();
+  if (!config || process.env.GOOGLE_AUTH_ENABLED === "false") return false;
+  try {
+    const result = await fetch(new URL("/auth/v1/settings", config.url), {
+      headers: { apikey: config.key },
+      cache: "no-store",
+      signal: AbortSignal.timeout(3000),
+    });
+    return result.ok && (await result.json()).external?.google === true;
+  } catch {
+    return false;
+  }
+}
+
 export function site() {
   const productionDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
   const fallback = productionDomain

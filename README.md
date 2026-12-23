@@ -36,7 +36,7 @@ Open [localhost:3000](http://localhost:3000). Without a database the app shows a
 2. Copy [.env.example](.env.example) to `.env.local`. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` from the project Connect panel. The app only accepts a publishable key beginning with `sb_publishable_`. Keep all local configuration out of Git.
 3. In Authentication, enable Email and set Site URL to `http://localhost:3000`. Allow the redirect `http://localhost:3000/auth/callback`. Set `SITE_URL` to the same site origin. Restart the dev server.
 4. Open [Create account](http://localhost:3000/auth?mode=signup). Use a project team email for testing and open the confirmation link in the same browser. Configure [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp) before inviting other students. The default sender is restricted to project members.
-5. Optional Google sign-in requires [Google OAuth setup](https://supabase.com/docs/guides/auth/social-login/auth-google). Put the OAuth client ID and secret into the Google provider settings in Supabase, then set `GOOGLE_AUTH_ENABLED=true` and restart. Google redirects to the Supabase callback. Supabase redirects to the app callback.
+5. To offer **Continue with Google**, follow the [Google and SMTP setup guide](docs/google-smtp.md). CampusFlow checks Supabase when the sign-in page loads. Leave `GOOGLE_AUTH_ENABLED` unset or use `auto` for detection. Use `false` to hide the button even when the provider is enabled.
 6. For optional moderation, use a trusted Supabase admin environment to set `app_metadata.campus_role` to `admin` for a verified staff account. Sign in again. Never grant permissions through editable user metadata.
 
 ## Test the seat allocation

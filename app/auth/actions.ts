@@ -1,7 +1,13 @@
 "use server";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
-import { settings, site, supabase, cookieOptions } from "../supabase";
+import {
+  settings,
+  site,
+  supabase,
+  cookieOptions,
+  googleAvailable,
+} from "../supabase";
 
 export async function authenticate(form: FormData) {
   const mode = form.get("mode");
@@ -17,11 +23,16 @@ export async function authenticate(form: FormData) {
   const redirectTo = site() + "/auth/callback";
   const remember = (value: string) =>
     jar.set("campus-flow", value, { ...cookieOptions(), maxAge: 3600 });
-  if (mode === "google" && process.env.GOOGLE_AUTH_ENABLED === "true") {
+  if (mode === "google") {
+    if (!(await googleAvailable())) {
+      return {
+        error: "Google sign-in is unavailable. Try again or use email.",
+      };
+    }
     remember("google");
     const { data, error } = await client.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo },
+      options: { redirectTo, queryParams: { prompt: "select_account" } },
     });
     return error
       ? { error: "Google sign-in is unavailable." }
