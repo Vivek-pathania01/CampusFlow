@@ -8,8 +8,13 @@ export function settings() {
   return { url, key };
 }
 
-export const site = () =>
-  new URL(process.env.SITE_URL || "http://localhost:3000").origin;
+export function site() {
+  const productionDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const fallback = productionDomain
+    ? `https://${productionDomain}`
+    : "http://localhost:3000";
+  return new URL(process.env.SITE_URL || fallback).origin;
+}
 export const cookieOptions = () => ({
   httpOnly: true,
   secure: site().startsWith("https:"),

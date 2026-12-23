@@ -1,6 +1,10 @@
 # CampusFlow
 
+**[Open the live demo](https://campusflow-vivek.vercel.app)** · [Browse a sample event](https://campusflow-vivek.vercel.app/?event=hack)
+
 A student club has one seat left and two people hit Register together. CampusFlow gives one student a pass, lets the other join the queue, and automatically promotes the next person if a place opens up.
+
+You can browse the catalog without an account. Saving, hosting and registration require sign-in. The demo uses Supabase’s default mail service, so confirmation emails are limited to project team members.
 
 ![CampusFlow event discovery](docs/discover.webp)
 
@@ -52,6 +56,8 @@ npm test
 The default suite runs without credentials. The [live integration test](tests/accounts.spec.ts) requires a disposable Supabase project and three distinct, confirmed test accounts. Supply `CAMPUS_TEST_USERS` to the test process as a JSON array of three objects with `email` and `password` fields. Avoid recording credentials in shell history. The test publishes and cancels an event, leaving a cancelled record in the test project. GitHub Actions runs the credential-free suite on pushes and pull requests.
 
 ## Deployment notes
+
+The [live site](https://campusflow-vivek.vercel.app) runs on Vercel Hobby. For an existing linked checkout, run `npx vercel deploy --prod --verify` to publish a new production build. Set `SITE_URL` to the public HTTPS origin or let the app use Vercel’s production domain. Keep the Supabase configuration in Vercel’s production environment.
 
 Use a Next.js host with a Node runtime. Configure the same environment variables in the host, set the production HTTPS origin in both Site URL settings, and allow its exact callback path in Supabase. Run a sign-up and password reset smoke test with the production domain. Phone cameras require HTTPS outside localhost.
 
