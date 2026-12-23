@@ -1,0 +1,300 @@
+/* Campus noticeboard typography */
+.covers {
+  display: flex;
+  gap: 6px;
+  margin-top: 7px;
+}
+.covers label {
+  flex: 1;
+  position: relative;
+  cursor: pointer;
+}
+.covers img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.covers input:checked + img {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+.covers input:focus-visible + img {
+  outline: 3px solid #201740;
+}
+:root {
+  --accent: #5a37d2;
+  --paper: #fcfbf8;
+  --ink: #211e32;
+}
+body {
+  background: var(--paper);
+}
+.brand {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-size: 25px;
+  font-weight: 720;
+}
+.hero {
+  border-radius: 16px;
+}
+.hero h1,
+.authArt strong {
+  font-family: "Fraunces Variable", Georgia, serif;
+  color: #fff9ea;
+  font-weight: 650;
+  letter-spacing: -0.054em;
+  line-height: 1.05;
+}
+.eyebrow {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 11px;
+  color: #ffdf92;
+  letter-spacing: 1.9px;
+}
+.eyebrow:after {
+  content: "";
+  display: inline-block;
+  width: 44px;
+  height: 1px;
+  background: #ffdf92;
+  margin-left: 4px;
+}
+.heroButton {
+  background: #fff9ea;
+  border-radius: 8px;
+}
+.heroButton,
+.primary,
+.outlineBtn,
+.search {
+  border-radius: 9px;
+}
+.toolbar h2,
+.hostIntro h2,
+.authBox h1 {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-weight: 645;
+}
+.toolbar h2 {
+  font-size: 32px;
+}
+.attendees {
+  gap: 8px;
+}
+meter {
+  width: 56px;
+  height: 12px;
+  accent-color: var(--accent);
+}
+meter::-webkit-meter-bar {
+  border: none;
+  background: #ede9f7;
+}
+meter::-webkit-meter-optimum-value {
+  background: #8667df;
+}
+h3,
+.panel,
+.club,
+.hero h1,
+.listing {
+  overflow-wrap: anywhere;
+}
+.details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.details .meta {
+  align-items: baseline;
+}
+.details .meta svg {
+  align-self: center;
+}
+.details > div.meta {
+  margin-bottom: 16px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+}
+.card footer {
+  margin-top: auto;
+  border-top: 1px dashed #dfdce8;
+}
+.panel small,
+.sortNote {
+  color: var(--muted);
+}
+.sortNote {
+  margin-bottom: 18px;
+}
+.fields,
+.hostControls,
+.pass {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.fields label {
+  font-size: 13px;
+  font-weight: 620;
+  min-width: 0;
+}
+.fields input,
+.fields select,
+.fields textarea,
+.fields input[type="date"] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid #d6d6e3;
+  border-radius: 9px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 440;
+  display: block;
+  margin-top: 5px;
+}
+.fields textarea {
+  resize: vertical;
+}
+.fieldPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.fields h2,
+.panel h2 {
+  padding-right: 32px;
+}
+.fields p {
+  font-size: 13px;
+}
+.pass,
+.listing,
+.hostControls {
+  background: #f6f4fd;
+  border-radius: 12px;
+  padding: 15px;
+}
+.pass {
+  justify-items: center;
+  border: 1px dashed #aea1de;
+}
+.pass img {
+  width: 178px;
+  max-width: 100%;
+}
+.pass b,
+.pass a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pass code {
+  font-size: 12px;
+  word-break: break-all;
+}
+.pass a {
+  color: var(--accent);
+  font-weight: 600;
+}
+.hostIntro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 10px 0 32px;
+}
+.hostIntro p {
+  color: var(--muted);
+  margin-top: 6px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 36px;
+  background: #2c2248;
+  color: #faf7ff;
+  border-radius: 14px;
+  padding: 24px 0;
+}
+.metrics div {
+  border-left: 1px solid #ffffff33;
+  padding: 0 24px;
+  color: #e3dcf7;
+}
+.metrics div:first-child {
+  border: 0;
+}
+.metrics b {
+  display: block;
+  font-size: 28px;
+  color: white;
+}
+.panel .outlineBtn,
+.fields button {
+  min-height: 43px;
+  height: auto;
+  padding-block: 10px;
+}
+@media (min-width: 801px) and (max-width: 1050px) {
+  nav {
+    gap: 15px;
+    margin: 0;
+  }
+  nav svg {
+    display: none;
+  }
+  .top .brand {
+    font-size: 21px;
+  }
+  .user {
+    gap: 4px;
+  }
+}
+@media (max-width: 800px) {
+  nav button {
+    min-width: 19%;
+    font-size: 10px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .toolbar h2 {
+    font-size: 28px;
+  }
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 18px;
+  }
+  .metrics div:nth-child(3) {
+    border: 0;
+  }
+  .hostIntro h2 {
+    font-size: 30px;
+  }
+  .hero h1 {
+    font-size: clamp(30px, 9vw, 46px);
+  }
+}
+@media (max-width: 380px) {
+  .brand {
+    gap: 5px;
+    font-size: 19px;
+  }
+  .user {
+    gap: 2px;
+  }
+  .loginBtn {
+    padding-inline: 10px;
+  }
+  .fieldPair {
+    grid-template-columns: 1fr;
+  }
+}
